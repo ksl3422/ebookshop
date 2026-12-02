@@ -1,4 +1,6 @@
 import "./globals.css";
+import { CartProvider } from "./cart/CartProvider";
+import CartLink from "./cart/CartLink";
 
 export const metadata = {
   title: "북스토어 | 전자책 쇼핑몰",
@@ -9,6 +11,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ko">
       <body>
+        <CartProvider>
         <header className="header">
           <div className="container header-inner">
             <a href="/" className="logo">📚 북스토어</a>
@@ -17,7 +20,7 @@ export default function RootLayout({ children }) {
             </form>
             <nav className="nav">
               <a href="#">로그인</a>
-              <a href="#" className="cart">🛒 장바구니</a>
+              <CartLink />
             </nav>
           </div>
         </header>
@@ -28,6 +31,7 @@ export default function RootLayout({ children }) {
             <p className="muted">© {new Date().getFullYear()} Bookstore. All rights reserved.</p>
           </div>
         </footer>
+        </CartProvider>
       </body>
     </html>
   );

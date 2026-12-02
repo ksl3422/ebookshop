@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BookCard from "../../BookCard";
 import BookCover from "../../BookCover";
+import AddToCartButton from "../../cart/AddToCartButton";
 import { books, getBook, categoryName, relatedBooks } from "../../../lib/books";
 import { won, discountRate } from "../../../lib/format";
 
@@ -58,10 +59,10 @@ export default async function BookDetail({ params }) {
           </dl>
 
           <div className="actions">
-            <button type="button" className="btn-outline" disabled title="곧 제공됩니다">장바구니 담기</button>
-            <button type="button" className="btn-primary" disabled title="결제 기능 준비 중">바로 구매</button>
+            <AddToCartButton bookId={book.id} />
+            <button type="button" className="btn-primary btn-block" disabled title="결제 기능 준비 중">바로 구매</button>
           </div>
-          <p className="muted small">※ 장바구니·결제 기능은 준비 중입니다.</p>
+          <p className="muted small">※ 결제 기능은 준비 중입니다.</p>
         </div>
       </section>
 

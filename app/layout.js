@@ -2,6 +2,7 @@ import "./globals.css";
 import { CartProvider } from "./cart/CartProvider";
 import CartLink from "./cart/CartLink";
 import SearchBox from "./SearchBox";
+import UserMenu from "./UserMenu";
 
 export const metadata = {
   title: "북스토어 | 전자책 쇼핑몰",
@@ -18,7 +19,7 @@ export default function RootLayout({ children }) {
             <a href="/" className="logo">📚 북스토어</a>
             <SearchBox />
             <nav className="nav">
-              <a href="#">로그인</a>
+              <UserMenu />
               <CartLink />
             </nav>
           </div>

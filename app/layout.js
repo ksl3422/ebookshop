@@ -1,6 +1,7 @@
 import "./globals.css";
 import { CartProvider } from "./cart/CartProvider";
 import CartLink from "./cart/CartLink";
+import SearchBox from "./SearchBox";
 
 export const metadata = {
   title: "북스토어 | 전자책 쇼핑몰",
@@ -15,9 +16,7 @@ export default function RootLayout({ children }) {
         <header className="header">
           <div className="container header-inner">
             <a href="/" className="logo">📚 북스토어</a>
-            <form className="search" action="/" role="search">
-              <input name="q" type="search" placeholder="책 제목, 저자 검색" aria-label="검색" />
-            </form>
+            <SearchBox />
             <nav className="nav">
               <a href="#">로그인</a>
               <CartLink />

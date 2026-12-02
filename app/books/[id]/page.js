@@ -30,7 +30,7 @@ export default async function BookDetail({ params }) {
   return (
     <div className="container detail">
       <nav className="breadcrumb muted small">
-        <Link href="/">홈</Link> › <span>{categoryName(book.category)}</span> › <span>{book.title}</span>
+        <Link href="/">홈</Link> › <Link href={`/books?category=${book.category}`}>{categoryName(book.category)}</Link> › <span>{book.title}</span>
       </nav>
 
       <section className="detail-top">
@@ -39,7 +39,7 @@ export default async function BookDetail({ params }) {
         </div>
 
         <div className="detail-info">
-          <span className="chip">{categoryName(book.category)}</span>
+          <Link href={`/books?category=${book.category}`} className="chip">{categoryName(book.category)}</Link>
           <h1 className="detail-title">{book.title}</h1>
           <p className="muted">{book.author} 저 · {book.publisher} · {book.publishedAt}</p>
 

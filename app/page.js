@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BookCard from "./BookCard";
 import { categories, bestsellers, newReleases } from "../lib/books";
 
@@ -14,13 +15,16 @@ export default function Home() {
       </section>
 
       <section className="container section">
-        <h2>카테고리</h2>
+        <div className="section-head">
+          <h2>카테고리</h2>
+          <Link href="/books" className="more-link">전체 도서 보기 ›</Link>
+        </div>
         <div className="categories">
           {categories.map((c) => (
-            <a key={c.id} href="#" className="category">
+            <Link key={c.id} href={`/books?category=${c.id}`} className="category">
               <span className="category-emoji">{c.emoji}</span>
               {c.name}
-            </a>
+            </Link>
           ))}
         </div>
       </section>
